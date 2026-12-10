@@ -39,17 +39,19 @@ describe("search-tests", () => {
 
   test("Click 'Search' button after data is loaded", async () => {
     const user = userEvent.setup();
+    const loadData = jest.fn();
     render(
       <Search
-        searchText={""}
+        searchText={"luke"}
         setSearchText={() => {}}
         setDataPageValue={() => {}}
-        loadData={() => {}}
+        loadData={loadData}
         dataLoaded={true}
       />
     );
     const buttonElement = screen.getByRole("button", { name: "Search" });
     await user.click(buttonElement);
-    expect(buttonElement).toBeDisabled;
+    // the button disabling is handled by TablePage, so check the search request instead
+    expect(loadData).toHaveBeenCalledWith("?page=1&search=luke");
   });
 });

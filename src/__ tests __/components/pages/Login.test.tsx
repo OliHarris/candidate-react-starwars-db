@@ -50,7 +50,7 @@ describe("login-page-tests", () => {
     const buttonElement = screen.getByRole("button", {
       name: "Enter Site",
     });
-    expect(buttonElement).toBeDisabled;
+    expect(buttonElement).toBeDisabled();
 
     const usernameTextboxElement = screen.getByRole("textbox", {
       name: "Username",
@@ -62,8 +62,11 @@ describe("login-page-tests", () => {
     });
     await user.type(passwordTextboxElement, "pass");
 
+    // re-query, as the disabled button is swapped for a new linked one once both fields are filled
     await waitFor(() => {
-      expect(buttonElement).not.toBeDisabled;
+      expect(
+        screen.getByRole("button", { name: "Enter Site" })
+      ).not.toBeDisabled();
     });
   });
 
@@ -78,7 +81,7 @@ describe("login-page-tests", () => {
     const buttonElement = screen.getByRole("button", {
       name: "Enter Site",
     });
-    expect(buttonElement).toBeDisabled;
+    expect(buttonElement).toBeDisabled();
 
     const usernameTextboxElement = screen.getByRole("textbox", {
       name: "Username",
@@ -93,7 +96,7 @@ describe("login-page-tests", () => {
     await user.clear(passwordTextboxElement);
 
     await waitFor(() => {
-      expect(buttonElement).toBeDisabled;
+      expect(buttonElement).toBeDisabled();
     });
   });
 });
