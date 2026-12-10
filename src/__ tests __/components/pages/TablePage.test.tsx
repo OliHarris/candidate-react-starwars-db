@@ -95,7 +95,7 @@ describe("table-page-tests", () => {
       name: "Go to next page",
     });
     await user.click(nextPageButton);
-    expect(nextPageButton).toBeDisabled;
+    expect(nextPageButton).toBeDisabled();
 
     getSpy.mockRestore();
   });
